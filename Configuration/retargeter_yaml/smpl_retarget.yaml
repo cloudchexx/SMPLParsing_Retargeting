@@ -1,0 +1,71 @@
+char_starting_location: [0.0, 0.0, -0.5]
+
+projection_bodypart_groups:
+  - name: Upper Limbs
+    method: pca
+    source_joint_names: [R_Collar, R_Shoulder, R_Elbow, R_Wrist, L_Collar, L_Shoulder, L_Elbow, L_Wrist]
+  - name: Lower Limbs
+    method: pca
+    source_joint_names: [R_Hip, R_Knee, R_Ankle, L_Hip, L_Knee, L_Ankle]
+  - name: Trunk
+    method: frontal
+    source_joint_names: [Pelvis, Spine1, Spine2, Spine3, Neck, Head]
+
+char_bodypart_groups:
+  - depth_drivers: [Pelvis]
+    char_joints: [hip, torso, neck, right_shoulder, left_shoulder]
+  - depth_drivers: [L_Wrist]
+    char_joints: [left_elbow, left_hand]
+  - depth_drivers: [R_Wrist]
+    char_joints: [right_elbow, right_hand]
+  - depth_drivers: [L_Ankle]
+    char_joints: [left_knee, left_foot]
+  - depth_drivers: [R_Ankle]
+    char_joints: [right_knee, right_foot]
+
+char_root_offset:
+  projection_group_for_offset: Lower Limbs
+  source_joints:
+    - [R_Ankle, R_Knee]
+    - [L_Ankle, L_Knee]
+  char_joints:
+    - [right_foot, right_knee]
+    - [left_foot, left_knee]
+
+# --- 核心修改区域 ---
+char_joint_mapping:
+  # --- 下肢 (Lower Limbs) ---
+  # 源: Hip -> Knee ==> 驱动: Hip (大腿根)
+  left_hip: [L_Hip, L_Knee]
+  right_hip: [R_Hip, R_Knee]
+
+  # 源: Knee -> Ankle ==> 驱动: Knee (膝盖)
+  left_knee: [L_Knee, L_Ankle]
+  right_knee: [R_Knee, R_Ankle]
+
+  # --- 上肢 (Upper Limbs) ---
+  # 源: Shoulder -> Elbow ==> 驱动: Shoulder (大臂根)
+  left_shoulder: [L_Shoulder, L_Elbow]
+  right_shoulder: [R_Shoulder, R_Elbow]
+
+  # 源: Elbow -> Wrist ==> 驱动: Elbow (肘部)
+  left_elbow: [L_Elbow, L_Wrist]
+  right_elbow: [R_Elbow, R_Wrist]
+
+  # --- 躯干 (Torso / Spine) ---
+  # 【关键修改】：分段驱动
+  
+  # 1. 腰部驱动 (Hip -> Torso)
+  # 使用 SMPL 的骨盆到中段脊柱的向量
+  hip: [Pelvis, Spine2] 
+
+  # 2. 胸部驱动 (Torso -> Neck/Shoulder)
+  # 使用 SMPL 的中段脊柱到脖子的向量
+  torso: [Spine2, Neck]
+
+  # 3. 头部驱动
+  # 使用脖子到头的向量 (用于驱动头部贴图旋转，虽然在线条图里看不出来)
+  neck: [Neck, Head]
+
+char_runtime_checks:
+  - [above, neck, right_shoulder, left_shoulder]

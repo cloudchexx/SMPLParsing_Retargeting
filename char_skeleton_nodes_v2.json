@@ -1,0 +1,79 @@
+{
+  "skeleton_nodes": [
+    {
+      "name": "root",
+      "parent": null,
+      "forward_child": "hip"
+    },
+    {
+      "name": "hip",
+      "parent": "root",
+      "forward_child": "torso"
+    },
+    {
+      "name": "torso",
+      "parent": "hip",
+      "forward_child": "neck"
+    },
+    {
+      "name": "neck",
+      "parent": "torso"
+    },
+    {
+      "name": "right_shoulder",
+      "parent": "torso",
+      "forward_child": "right_elbow"
+    },
+    {
+      "name": "right_elbow",
+      "parent": "right_shoulder",
+      "forward_child": "right_hand"
+    },
+    {
+      "name": "right_hand",
+      "parent": "right_elbow"
+    },
+    {
+      "name": "left_shoulder",
+      "parent": "torso",
+      "forward_child": "left_elbow"
+    },
+    {
+      "name": "left_elbow",
+      "parent": "left_shoulder",
+      "forward_child": "left_hand"
+    },
+    {
+      "name": "left_hand",
+      "parent": "left_elbow"
+    },
+    {
+      "name": "right_hip",
+      "parent": "root",
+      "forward_child": "right_knee"
+    },
+    {
+      "name": "right_knee",
+      "parent": "right_hip",
+      "forward_child": "right_foot"
+    },
+    {
+      "name": "right_foot",
+      "parent": "right_knee"
+    },
+    {
+      "name": "left_hip",
+      "parent": "root",
+      "forward_child": "left_knee"
+    },
+    {
+      "name": "left_knee",
+      "parent": "left_hip",
+      "forward_child": "left_foot"
+    },
+    {
+      "name": "left_foot",
+      "parent": "left_knee"
+    }
+  ]
+}
